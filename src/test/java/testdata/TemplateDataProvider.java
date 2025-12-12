@@ -9,6 +9,7 @@ public class TemplateDataProvider {
     public static String copiedTemplate;
     public static String addedTemplateItem;
     public static String addedKeyIndicator;
+    public static String addedKeyIndicatorAttribute;
 
     // --------------------------
     // ADD TEMPLATE
@@ -20,22 +21,34 @@ public class TemplateDataProvider {
                 {addedTemplate}
         };
     }
+
     // --------------------------
     // ADD KeyIndicator
     // --------------------------
     @DataProvider(name = "addKeyIndicator")
     public Object[][] getAddKeyIndicatorData() {
-        addedKeyIndicator = generateRandomTemplate();
+        addedKeyIndicator = generateRandomKeyIndicator();
         return new Object[][]{
-                {addedKeyIndicator}
+                {addedKeyIndicator, addedTemplate, addedTemplateItem}
+        };
+    }
+
+    // --------------------------
+    // ADD Key Indicator Attribute
+    // --------------------------
+    @DataProvider(name = "addKeyIndicatorAttribute")
+    public Object[][] getAddKeyIndicatorAttributeData() {
+        addedKeyIndicatorAttribute = generateRandomKeyIndicatorAttribute();
+        return new Object[][]{
+                {addedKeyIndicatorAttribute, "12", "13", addedKeyIndicator, addedTemplate, addedTemplateItem}
         };
     }
 
     @DataProvider(name = "addTemplateItem")
     public Object[][] getAddTemplateItemData() {
-        addedTemplateItem = generateRandomTemplate();
+        addedTemplateItem = generateRandomTemplateItem();
         return new Object[][]{
-                {addedTemplateItem}
+                {addedTemplateItem, addedTemplate}
         };
     }
 
@@ -93,4 +106,17 @@ public class TemplateDataProvider {
         }
         return sb.toString();
     }
+
+    public static String generateRandomTemplateItem() {
+        return getRandomString() + " Template Item";
+    }
+
+    public static String generateRandomKeyIndicator() {
+        return getRandomString() + " KeyIndicator";
+    }
+
+    public static String generateRandomKeyIndicatorAttribute() {
+        return getRandomString() + " KeyIndicatorAttribute";
+    }
+
 }

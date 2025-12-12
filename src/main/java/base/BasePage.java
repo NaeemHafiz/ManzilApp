@@ -43,10 +43,16 @@ public class BasePage {
         return driver.findElement(locator).isDisplayed();
     }
 
+
     /**
      * 📍 Custom Tap Using PointerInput
      */
     public void tapAtCoordinates(int x, int y) {
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException ignored) {
+        }
+
         PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
         Sequence tap = new Sequence(finger, 1);
         tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), x, y));

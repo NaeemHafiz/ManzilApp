@@ -29,24 +29,34 @@ public class TemplateTest extends BaseTest {
 
         templatePage.addTemplate(templateName);
 
-        Assert.assertTrue(templatePage.isTemplateDisplayed(templateName),
+        Assert.assertTrue(templatePage.isElementDisplayed(templateName),
                 "Template NOT found after ADD: " + templateName);
     }
 
     @Test(dataProvider = "addTemplateItem", dataProviderClass = TemplateDataProvider.class, priority = 2)
-    public void testAddTemplateItem(String templateItemName) throws InterruptedException {
-        templatePage.addTemplateItem(templateItemName);
-//        Assert.assertTrue(templatePage.isTemplateDisplayed(templateItemName),
-//                "Template Item NOT found after ADD: " + templateItemName);
+    public void testAddTemplateItem(String templateItemName, String templateName) {
+        templatePage.addTemplateItem(templateItemName, templateName);
+        Assert.assertTrue(templatePage.isElementDisplayed(templateItemName),
+                "Template Item NOT found after ADD: " + templateItemName);
     }
 
     @Test(dataProvider = "addKeyIndicator", dataProviderClass = TemplateDataProvider.class, priority = 3)
-    public void testAddKeyIndicator(String keyIndicator) {
+    public void testAddKeyIndicator(String keyIndicator, String templateName, String itemName) {
 
-        templatePage.addIndicatorItem(keyIndicator);
+        templatePage.addIndicatorItem(keyIndicator, templateName, itemName);
 
-//        Assert.assertTrue(templatePage.isDeletedTemplateDisplayed(nameToDelete),
-//                "Template should be visible before delete");
+        Assert.assertTrue(templatePage.isElementDisplayed(keyIndicator),
+                "Template should be visible before delete");
+
+    }
+
+    @Test(dataProvider = "addKeyIndicatorAttribute", dataProviderClass = TemplateDataProvider.class, priority = 4)
+    public void testAddKeyIndicatorAttribute(String keyIndicatorAttribute, String minValue, String maxValue, String keyIndicator, String templateName, String itemName) throws InterruptedException {
+
+        templatePage.addIndicatorItemAttribute(keyIndicatorAttribute, minValue, maxValue, keyIndicator, templateName, itemName);
+
+        Assert.assertTrue(templatePage.isElementDisplayed(keyIndicatorAttribute),
+                "Attribute should be visible after add");
 
     }
 
@@ -59,7 +69,7 @@ public class TemplateTest extends BaseTest {
 
         templatePage.editTemplate(updatedName);
 
-        Assert.assertTrue(templatePage.isTemplateDisplayed(updatedName),
+        Assert.assertTrue(templatePage.isElementDisplayed(updatedName),
                 "Template NOT found after EDIT: " + updatedName);
     }
 
@@ -71,7 +81,7 @@ public class TemplateTest extends BaseTest {
 
         templatePage.copyTemplate(copiedName);
         Thread.sleep(3000);
-        Assert.assertTrue(templatePage.isTemplateDisplayed(copiedName),
+        Assert.assertTrue(templatePage.isElementDisplayed(copiedName),
                 "Template NOT found after COPY: " + copiedName);
     }
 
