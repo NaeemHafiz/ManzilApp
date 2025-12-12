@@ -3,15 +3,23 @@ package tests;
 import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import pages.TemplatePage;
 import testdata.TemplateDataProvider;
 
+import java.io.File;
+
 public class TemplateTest extends BaseTest {
 
     TemplatePage templatePage;
     LoginPage loginPage;
+
+    @BeforeSuite
+    public void beforeSuite() {
+        cleanAllureResults();
+    }
 
     @BeforeMethod
     public void beforeTest() throws Exception {
@@ -64,7 +72,7 @@ public class TemplateTest extends BaseTest {
     // --------------------------
     // 2. EDIT TEMPLATE
     // --------------------------
-    @Test(dataProvider = "editTemplate", dataProviderClass = TemplateDataProvider.class, priority = 2, enabled = false)
+    @Test(dataProvider = "editTemplate", dataProviderClass = TemplateDataProvider.class, priority = 5)
     public void testEditTemplate(String updatedName) {
 
         templatePage.editTemplate(updatedName);
@@ -76,7 +84,7 @@ public class TemplateTest extends BaseTest {
     // --------------------------
     // 3. COPY TEMPLATE
     // --------------------------
-    @Test(dataProvider = "copyTemplateData", dataProviderClass = TemplateDataProvider.class, priority = 3, enabled = false)
+    @Test(dataProvider = "copyTemplateData", dataProviderClass = TemplateDataProvider.class, priority = 6)
     public void testCopyTemplate(String copiedName) throws InterruptedException {
 
         templatePage.copyTemplate(copiedName);
@@ -88,14 +96,23 @@ public class TemplateTest extends BaseTest {
     // --------------------------
     // 4. DELETE TEMPLATE
     // --------------------------
-    @Test(dataProvider = "deleteTemplateData", dataProviderClass = TemplateDataProvider.class, priority = 4, enabled = false)
+    @Test(dataProvider = "deleteTemplateData", dataProviderClass = TemplateDataProvider.class, priority = 7)
     public void testDeleteTemplate(String nameToDelete) {
 
         templatePage.deleteTemplate();
 
-        Assert.assertTrue(templatePage.isDeletedTemplateDisplayed(nameToDelete),
-                "Template should be visible before delete");
-
+        Assert.assertTrue(templatePage.isTemplateDeleted(nameToDelete),
+                "Template should be deleted but it is still visible!");
     }
+
+    public static void cleanAllureResults() {
+        File allureResults = new File("target/allure-results");
+        if (allureResults.exists()) {
+            for (File file : allureResults.listFiles()) {
+                file.delete();
+            }
+        }
+    }
+
 
 }

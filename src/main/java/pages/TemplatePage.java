@@ -153,10 +153,11 @@ public class TemplatePage extends BasePage {
     }
 
 
-    public boolean isDeletedTemplateDisplayed(String templateName) {
+    public boolean isTemplateDeleted(String templateName) {
         String xpath = "//android.widget.TextView[contains(@text,'" + templateName + "')]";
-        return !driver.findElements(By.xpath(xpath)).isEmpty();
+        return driver.findElements(By.xpath(xpath)).isEmpty();  // true means deleted
     }
+
 
 
 }
