@@ -165,6 +165,10 @@ public class TemplatePage extends BasePage {
         System.out.println("Hello!"+"main button");
         System.out.println("Hello!"+"feature button");
 
+
+
+
+
     }
 
 }
