@@ -160,6 +160,4 @@ public class TemplatePage extends BasePage {
         return driver.findElements(By.xpath(xpath)).isEmpty();  // true means feature
     }
 
-
-
 }
