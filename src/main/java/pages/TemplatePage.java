@@ -161,9 +161,6 @@ public class TemplatePage extends BasePage {
         return driver.findElements(By.xpath(xpath)).isEmpty();  // true means main
 
     }
-    public void printHello(){
-        System.out.println("Hello!"+"main button");
-        System.out.println("Hello!"+"feature button");
-    }
+
 
 }
