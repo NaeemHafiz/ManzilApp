@@ -53,6 +53,7 @@ public class TemplatePage extends BasePage {
     private final By maxValueField = AppiumBy.xpath("//*[@text='Max value / length' or .='Max value / length']");
     private final By secondDropdown = AppiumBy.xpath("(//*[@content-desc='Drop down buttondouble tap to activate'])[2]");
     private final By attributeViewGroup = AppiumBy.xpath("(//*[@class='android.view.ViewGroup'])[17]");
+    private final By addAttributeText = AppiumBy.xpath("//android.widget.TextView[@text='Add Attribute']");
 
     private final By saveButton = AppiumBy.xpath("//*[@class='android.widget.Button' and (@text='Save' or .='Save')]");
     private final By okButton = AppiumBy.xpath("//*[@resource-id='android:id/button2']");
@@ -138,7 +139,7 @@ public class TemplatePage extends BasePage {
         type(maxValueField, maxValue);
         click(secondDropdown);
         click(attributeViewGroup);
-        tapAtCoordinates(824, 229);
+        click(addAttributeText);
         click(requiredSwitch0);
         click(analyticsIndicatorSwitch1);
         click(performanceIndicatorSwitch2);
