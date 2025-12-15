@@ -162,5 +162,4 @@ public class TemplatePage extends BasePage {
 
     }
 
-
 }
