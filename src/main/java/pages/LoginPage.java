@@ -1,6 +1,7 @@
 package pages;
 
 import base.BasePage;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -11,11 +12,11 @@ import java.time.Duration;
 
 public class LoginPage extends BasePage {
 
-    private final By alreadyHaveAccountText = By.xpath("//android.widget.TextView[@text='Already have an account? Sign In here!']");
-    private final By emailField = By.xpath("//*[@class='android.widget.EditText' and (@text='Email' or .='Email')]");
-    private final By passwordField = By.xpath("//*[@class='android.widget.EditText' and (@text='Password' or .='Password')]");
-    private final By loginButton = By.xpath("//*[@class='android.widget.Button' and (@text='Sign In' or .='Sign In')]");
-    private final By dashboardElement = By.xpath("//*[@class='android.widget.TextView' and (@text='Dashboard' or .='Dashboard')]");
+    private final By alreadyHaveAccountText = AppiumBy.xpath("//android.widget.TextView[@text='Already have an account? Sign In here!']");
+    private final By emailField = AppiumBy.xpath("//*[@class='android.widget.EditText' and (@text='Email' or .='Email')]");
+    private final By passwordField = AppiumBy.xpath("//*[@class='android.widget.EditText' and (@text='Password' or .='Password')]");
+    private final By loginButton = AppiumBy.xpath("//*[@class='android.widget.Button' and (@text='Sign In' or .='Sign In')]");
+    private final By dashboardElement = AppiumBy.xpath("//*[@class='android.widget.TextView' and (@text='Dashboard' or .='Dashboard')]");
 
     public LoginPage(AndroidDriver driver) {
         super(driver);

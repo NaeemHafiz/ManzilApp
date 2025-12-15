@@ -9,8 +9,6 @@ import pages.LoginPage;
 import pages.TemplatePage;
 import testdata.TemplateDataProvider;
 
-import java.io.File;
-
 public class TemplateTest extends BaseTest {
 
     TemplatePage templatePage;
@@ -33,7 +31,7 @@ public class TemplateTest extends BaseTest {
     // 1. ADD TEMPLATE
     // --------------------------
     @Test(dataProvider = "addTemplate", dataProviderClass = TemplateDataProvider.class, priority = 1)
-    public void testAddTemplate(String templateName) {
+    public void testAddNewTemplate(String templateName) {
 
         templatePage.addTemplate(templateName);
 
@@ -42,14 +40,14 @@ public class TemplateTest extends BaseTest {
     }
 
     @Test(dataProvider = "addTemplateItem", dataProviderClass = TemplateDataProvider.class, priority = 2)
-    public void testAddTemplateItem(String templateItemName, String templateName) {
+    public void testAddItemToTemplate(String templateItemName, String templateName) {
         templatePage.addTemplateItem(templateItemName, templateName);
         Assert.assertTrue(templatePage.isElementDisplayed(templateItemName),
                 "Template Item NOT found after ADD: " + templateItemName);
     }
 
     @Test(dataProvider = "addKeyIndicator", dataProviderClass = TemplateDataProvider.class, priority = 3)
-    public void testAddKeyIndicator(String keyIndicator, String templateName, String itemName) {
+    public void testAddKeyIndicatorToItem(String keyIndicator, String templateName, String itemName) {
 
         templatePage.addIndicatorItem(keyIndicator, templateName, itemName);
 
@@ -59,7 +57,7 @@ public class TemplateTest extends BaseTest {
     }
 
     @Test(dataProvider = "addKeyIndicatorAttribute", dataProviderClass = TemplateDataProvider.class, priority = 4)
-    public void testAddKeyIndicatorAttribute(String keyIndicatorAttribute, String minValue, String maxValue, String keyIndicator, String templateName, String itemName) throws InterruptedException {
+    public void testAddAttributeToKeyIndicator(String keyIndicatorAttribute, String minValue, String maxValue, String keyIndicator, String templateName, String itemName) throws InterruptedException {
 
         templatePage.addIndicatorItemAttribute(keyIndicatorAttribute, minValue, maxValue, keyIndicator, templateName, itemName);
 
@@ -73,7 +71,7 @@ public class TemplateTest extends BaseTest {
     // 2. EDIT TEMPLATE
     // --------------------------
     @Test(dataProvider = "editTemplate", dataProviderClass = TemplateDataProvider.class, priority = 5)
-    public void testEditTemplate(String updatedName) {
+    public void testEditExistingTemplate(String updatedName) {
 
         templatePage.editTemplate(updatedName);
 
@@ -85,7 +83,7 @@ public class TemplateTest extends BaseTest {
     // 3. COPY TEMPLATE
     // --------------------------
     @Test(dataProvider = "copyTemplateData", dataProviderClass = TemplateDataProvider.class, priority = 6)
-    public void testCopyTemplate(String copiedName) throws InterruptedException {
+    public void testCopyExistingTemplate(String copiedName) throws InterruptedException {
 
         templatePage.copyTemplate(copiedName);
         Thread.sleep(3000);
@@ -97,22 +95,11 @@ public class TemplateTest extends BaseTest {
     // 4. DELETE TEMPLATE
     // --------------------------
     @Test(dataProvider = "deleteTemplateData", dataProviderClass = TemplateDataProvider.class, priority = 7)
-    public void testDeleteTemplate(String nameToDelete) {
+    public void testDeleteExistingTemplate(String nameToDelete) {
 
         templatePage.deleteTemplate();
 
         Assert.assertTrue(templatePage.isTemplateDeleted(nameToDelete),
                 "Template should be deleted but it is still visible!");
     }
-
-    public static void cleanAllureResults() {
-        File allureResults = new File("target/allure-results");
-        if (allureResults.exists()) {
-            for (File file : allureResults.listFiles()) {
-                file.delete();
-            }
-        }
-    }
-
-
 }

@@ -24,7 +24,7 @@ public class UserTest extends BaseTest {
     @Test(dataProvider = "addUserData", dataProviderClass = UserProvider.class, priority = 1)
     public void testAddUser(String fullName, String email, String phonNumber, String password) {
         userPage.addUser(fullName, email, phonNumber, password);
-        // Assert user email is displayed in the list
+
         Assert.assertTrue(userPage.isUserEmailDisplayed(email),
                 "Newly added user email is NOT displayed in the list: " + email);
     }
@@ -34,7 +34,7 @@ public class UserTest extends BaseTest {
 
         String existingEmail = UserProvider.lastAddedEmail; // stored after addUser
         userPage.editUser(fullName, phonNumber);
-        // Assert user email is displayed in the list
+
         Assert.assertTrue(userPage.isUserEmailDisplayed(existingEmail),
                 "User email is NOT displayed after editing: " + existingEmail);
     }

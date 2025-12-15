@@ -1,6 +1,8 @@
 package tests;
 
 import base.BaseTest;
+import org.openqa.selenium.By;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.LoginPage;
@@ -24,5 +26,11 @@ public class SettingsTest extends BaseTest {
     @Test(dataProvider = "addFullName", dataProviderClass = SettingsDataProvider.class, priority = 1)
     public void testEditProfile(String fullName) throws InterruptedException {
         settingsPage.editProfile(fullName);
+        Assert.assertTrue(
+                settingsPage.isToastDisplayed("Profile saved successfully!"),
+                "❌ Toast message not found or incorrect!"
+        );
+
     }
+
 }

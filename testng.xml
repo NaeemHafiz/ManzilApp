@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="ManzilApp Test Suite" parallel="false">
+<suite name="ManzilApp Test Suite" verbose="2" parallel="false">
     <!-- ✅ Add this listener -->
     <listeners>
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
     </listeners>
-    <test name="Login Tests">
+    <test name="Smoke Tests">
         <classes>
-            <class name="tests.LoginTest"/>
+            <class name="tests.TemplateTest"/>
             <class name="tests.UserTest"/>
+            <class name="tests.SettingsTest"/>
         </classes>
     </test>
 
