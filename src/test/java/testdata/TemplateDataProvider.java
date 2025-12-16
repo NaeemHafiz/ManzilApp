@@ -1,6 +1,9 @@
 package testdata;
 
+import base.BasePage;
 import org.testng.annotations.DataProvider;
+
+import static base.BasePage.getRandomString;
 
 public class TemplateDataProvider {
 
@@ -97,15 +100,7 @@ public class TemplateDataProvider {
         return getRandomString() + " Template";
     }
 
-    private static String getRandomString() {
-        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 8; i++) {
-            int index = (int) (Math.random() * chars.length());
-            sb.append(chars.charAt(index));
-        }
-        return sb.toString();
-    }
+
 
     public static String generateRandomTemplateItem() {
         return getRandomString() + " Template Item";

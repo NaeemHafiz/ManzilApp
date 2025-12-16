@@ -32,5 +32,23 @@ public class SettingsTest extends BaseTest {
         );
 
     }
+    @Test(dataProvider = "changePassword", dataProviderClass = SettingsDataProvider.class, priority = 2)
+    public void testChangePassword(String oldPassword,String newPassword,String confirmNewPassword)  {
+        settingsPage.changePassword(oldPassword,newPassword,confirmNewPassword);
+        Assert.assertTrue(
+                settingsPage.isToastDisplayed("Password changed successfully."),
+                "❌ Toast message not found or incorrect!"
+        );
+
+    }
+    @Test(dataProvider = "saveFaq", dataProviderClass = SettingsDataProvider.class, priority = 2)
+    public void testSaveFaq(String question,String answer)  {
+        settingsPage.saveFaq(question,answer);
+        Assert.assertTrue(
+                settingsPage.isToastDisplayed("FAQ added successfully."),
+                "❌ Toast message not found or incorrect!"
+        );
+
+    }
 
 }
