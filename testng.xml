@@ -6,8 +6,9 @@
     <!-- ✅ Allure listener -->
     <listeners>
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
-        <!-- later you can add retry listener here -->
          <listener class-name="utils.RetryTransformer"/>
+        <listener class-name="utils.TestListener"/>
+
     </listeners>
 
     <test name="Smoke Tests">
