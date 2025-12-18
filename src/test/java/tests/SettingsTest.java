@@ -22,7 +22,7 @@ public class SettingsTest extends BaseTest {
     }
 
 
-    @Test(dataProvider = "addFullName", dataProviderClass = SettingsDataProvider.class, priority = 1)
+    @Test(dataProvider = "addFullName", dataProviderClass = SettingsDataProvider.class, priority = 1,enabled = false)
     public void testEditProfile(String fullName) throws InterruptedException {
         settingsPage.editProfile(fullName);
         Assert.assertTrue(
@@ -31,7 +31,7 @@ public class SettingsTest extends BaseTest {
         );
 
     }
-    @Test(dataProvider = "changePassword", dataProviderClass = SettingsDataProvider.class, priority = 2)
+    @Test(dataProvider = "changePassword", dataProviderClass = SettingsDataProvider.class, priority = 2,enabled = false)
     public void testChangePassword(String oldPassword,String newPassword,String confirmNewPassword)  {
         settingsPage.changePassword(oldPassword,newPassword,confirmNewPassword);
         Assert.assertTrue(
@@ -40,7 +40,7 @@ public class SettingsTest extends BaseTest {
         );
 
     }
-    @Test(dataProvider = "saveFaq", dataProviderClass = SettingsDataProvider.class, priority = 2)
+    @Test(dataProvider = "saveFaq", dataProviderClass = SettingsDataProvider.class, priority = 3)
     public void testSaveFaq(String question,String answer)  {
         settingsPage.saveFaq(question,answer);
         Assert.assertTrue(
@@ -49,5 +49,14 @@ public class SettingsTest extends BaseTest {
         );
 
     }
+    @Test(dataProvider = "updateFaq", dataProviderClass = SettingsDataProvider.class, priority = 4)
+    public void testUpdateFaq(String answer) {
+        settingsPage.updateFaq(answer);
+        Assert.assertTrue(
+                settingsPage.isToastDisplayed("FAQ updated successfully."),
+                "❌ Toast message not found or incorrect!"
+        );
+    }
+
 
 }

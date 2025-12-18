@@ -9,6 +9,7 @@ public class SettingsDataProvider {
     public static String addedFullName;
     public static String addedQuestion;
     public static String addedAnswer;
+    public static String editedAnswer;
 
     // --------------------------
     //
@@ -38,6 +39,20 @@ public class SettingsDataProvider {
                 {addedQuestion, addedAnswer}
         };
     }
+
+    // --------------------------
+    // EDIT TEMPLATE
+    // --------------------------
+    @DataProvider(name = "updateFaq")
+    public Object[][] getUpdateFaqData() {
+
+        editedAnswer = addedAnswer + " Edited";
+
+        return new Object[][]{
+                { editedAnswer }
+        };
+    }
+
 
     public static String generateRandomQuestion() {
         return getRandomString() + " Faq Question";
