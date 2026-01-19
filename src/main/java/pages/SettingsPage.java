@@ -4,7 +4,9 @@ import base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
+
 
 public class SettingsPage extends BasePage {
 
@@ -60,8 +62,47 @@ public class SettingsPage extends BasePage {
     private final By editButton =
             AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF304\"])[1]");
 
-    private final By updateButton =
-            AppiumBy.xpath("//android.widget.Button[@text=\"Update\"]");
+    private final By updateButton = AppiumBy.xpath("//android.widget.Button[@text=\"Update\"]");
+    private final By deleteButton = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF014\"])[1]");
+    private final By confirmYesButton = AppiumBy.xpath("//android.widget.Button[@resource-id=\"android:id/button1\"]");
+    private final By successStoriesText = AppiumBy.xpath("//android.widget.TextView[@text=\"Success Stories\"]");
+    private final By addSuccessStoryButton = AppiumBy.xpath("//android.widget.TextView[@text=\"+\"]");
+    private final By selectProjectDropdown = AppiumBy.xpath("//crc6486af4e8104107bae.LayoutViewGroupExt[@content-desc=\"Drop down buttondouble tap to activate\"]");
+    private final By selectProjectDropdownValue = AppiumBy.xpath("//android.widget.EditText[@text=\"Title\"]");
+    private final By inputTextFieldTitle = AppiumBy.xpath("//android.widget.EditText[@text=\"Title\"]");
+    private final By inputTextFieldDescription = AppiumBy.xpath("//android.widget.EditText[@text=\"Description\"]");
+    private final By saveCategoryButton = AppiumBy.xpath("//android.widget.Button[@text=\"Save\"]");
+    private final By editSuccessStoryButton = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF304\"])[1]");
+    private final By successStoryUpdateButton = AppiumBy.xpath("//android.widget.Button[@text=\"Update\"]");
+    private final By successStoryDeleteButton = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF014\"])[1]");
+
+    // Terms and Conditions
+    private final By termsAndConditionsText = AppiumBy.xpath("//android.widget.TextView[@text=\"Terms and Conditions\"]");
+    //Event Scheduling
+    private final By eventSchedulingText = AppiumBy.xpath("//android.widget.TextView[@text=\"Event Scheduling\"]");
+    private final By addEventSchedulingIcon = AppiumBy.xpath("//android.widget.TextView[@text=\"+\"]");
+    private final By subscriberDropdownIcon = AppiumBy.xpath("//crc6486af4e8104107bae.LayoutViewGroupExt[@content-desc=\"Drop down buttondouble tap to activate\"]");
+    private final By textClick = AppiumBy.xpath("//android.widget.TextView[@text=\"Add Event Scheduling\"]");
+    private final By subscriberDropdownValue = AppiumBy.xpath("//android.widget.EditText[@text='Title']");
+    private final By eventScheduleTitleInputField = AppiumBy.xpath("//android.widget.EditText[@text='Title']");
+    private final By eventScheduleMapLinkInputField = AppiumBy.xpath("//android.widget.EditText[@text=\"map link, meeting link...\"]");
+    private final By eventScheduleDescriptionInputField = AppiumBy.xpath("//android.widget.EditText[@text=\"Description\"]");
+    private final By eventScheduleSaveBtn = AppiumBy.xpath("//android.widget.Button[@text=\"Save\"]");
+    private final By editEventScheduleIcon = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF304\"])[1]");
+    private final By deleteEventScheduleIcon = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF014\"])[1]");
+    private final By eventScheduleUpdateBtn = AppiumBy.xpath("//android.widget.Button[@text=\"Update\"]");
+
+    // Virtual Volunteering
+    private final By virtualVolunteeringText = AppiumBy.xpath("//android.widget.TextView[@text=\"Virtual Volunteering\"]");
+    private final By addVirtualVolunteeringIcon = AppiumBy.xpath("//android.widget.TextView[@text=\"+\"]");
+    private final By virtualVolunteeringTitleInputTextField = AppiumBy.xpath("//android.widget.EditText[@text=\"Title\"]");
+    private final By virtualVolunteeringDescriptionInputTextField = AppiumBy.xpath("//android.widget.EditText[@text=\"Description\"]");
+    private final By virtualVolunteeringVideoLinkInputTextField = AppiumBy.xpath("//android.widget.EditText[@text=\"Paste video or page link here...\"]");
+    private final By virtualVolunteeringSaveBtn = AppiumBy.xpath("//android.widget.Button[@text=\"Save\"]");
+    private final By virtualVolunteeringEditBtn = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF304\"])[1]");
+    private final By virtualVolunteeringDeleteBtn = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF014\"])[1]");
+
+
 
     public SettingsPage(AndroidDriver driver) {
         super(driver);
@@ -108,6 +149,98 @@ public class SettingsPage extends BasePage {
         click(updateButton);
     }
 
+    public void deleteFaq(String answer) {
+        click(settingsMenuItem);
+        click(faqText);
+        click(deleteButton);
+        click(confirmYesButton);
+    }
+
+    public void addSuccessStory(String categoryTitle, String categoryDescription) {
+        click(settingsMenuItem);
+        click(successStoriesText);
+        click(addSuccessStoryButton);
+        click(okLicenseButton);
+        click(selectProjectDropdown);
+        click(selectProjectDropdownValue);
+        type(inputTextFieldTitle, categoryTitle);
+        type(inputTextFieldDescription, categoryDescription);
+        click(saveCategoryButton);
+    }
+
+    public void updateSuccessStory(String categoryTitle) {
+        click(settingsMenuItem);
+        click(successStoriesText);
+        click(editSuccessStoryButton);
+        click(okLicenseButton);
+        click(successStoryUpdateButton);
+    }
+
+    public void deleteSuccessStory(String categoryTitle) {
+        click(settingsMenuItem);
+        click(successStoriesText);
+        click(successStoryDeleteButton);
+        click(confirmYesButton);
+    }
+
+    public void viewTermsAndConditions() {
+        click(settingsMenuItem);
+        click(termsAndConditionsText);
+    }
+
+    public void addEventSchedule(String eventScheduleTitle, String eventScheduleMapLink, String eventScheduleDescription) {
+        click(settingsMenuItem);
+        click(eventSchedulingText);
+        click(addEventSchedulingIcon);
+        click(okLicenseButton);
+        click(subscriberDropdownIcon);
+        click(subscriberDropdownValue);
+        click(textClick);
+        type(eventScheduleTitleInputField, eventScheduleTitle);
+        type(eventScheduleMapLinkInputField, eventScheduleMapLink);
+        type(eventScheduleDescriptionInputField, eventScheduleDescription);
+        click(eventScheduleSaveBtn);
+    }
+
+    public void updateEventSchedule(String eventScheduleTitle, String updatedEventTitle) {
+        click(settingsMenuItem);
+        click(eventSchedulingText);
+        click(editEventScheduleIcon);
+        click(okLicenseButton);
+        click(eventScheduleUpdateBtn);
+    }
+
+    public void deleteEventSchedule(String eventScheduleTitle) {
+        click(settingsMenuItem);
+        click(eventSchedulingText);
+        click(deleteEventScheduleIcon);
+        click(confirmYesButton);
+    }
+
+    public void addVirtualVolunteering(String virtualVolunteeringTitle, String virtualVolunteeringDescription, String virtualVolunteeringVideoLink) {
+        click(settingsMenuItem);
+        click(virtualVolunteeringText);
+        click(addVirtualVolunteeringIcon);
+        type(virtualVolunteeringTitleInputTextField, virtualVolunteeringTitle);
+        type(virtualVolunteeringDescriptionInputTextField, virtualVolunteeringDescription);
+        type(virtualVolunteeringVideoLinkInputTextField, virtualVolunteeringVideoLink);
+        click(virtualVolunteeringSaveBtn);
+    }
+
+    public void editVirtualVolunteering(String virtualVolunteeringTitle, String virtualVolunteeringDescription, String virtualVolunteeringVideoLink) {
+        click(settingsMenuItem);
+        click(virtualVolunteeringText);
+        click(virtualVolunteeringEditBtn);
+        click(virtualVolunteeringSaveBtn);
+    }
+
+    public void deleteVirtualVolunteering(String virtualVolunteeringTitle, String virtualVolunteeringDescription, String virtualVolunteeringVideoLink) {
+        click(settingsMenuItem);
+        click(virtualVolunteeringText);
+        click(virtualVolunteeringDeleteBtn);
+        click(confirmYesButton);
+    }
+
     public boolean isToastDisplayed(String expectedMessage) {
         try {
             WebElement toastMessageEle =
@@ -117,4 +250,16 @@ public class SettingsPage extends BasePage {
             return false;
         }
     }
+
+    public boolean isTextDisplayed(String expectedMessage) {
+        try {
+            WebElement toastMessageEle =
+                    driver.findElement(By.xpath("//android.widget.TextView[@text=\"Sample Terms and Conditions Template\"]"));
+            return toastMessageEle.getText().equals(expectedMessage);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+
 }
