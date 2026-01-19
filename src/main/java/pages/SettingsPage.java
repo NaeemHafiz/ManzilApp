@@ -4,7 +4,6 @@ import base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 
 
@@ -102,6 +101,21 @@ public class SettingsPage extends BasePage {
     private final By virtualVolunteeringEditBtn = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF304\"])[1]");
     private final By virtualVolunteeringDeleteBtn = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF014\"])[1]");
 
+    // Categories
+    private final By categoriesText = AppiumBy.xpath("//android.widget.TextView[@text=\"Categories\"]");
+    private final By addCategoryIcon = AppiumBy.xpath("//android.widget.TextView[@text=\"+\"]");
+    private final By categoryNameInputField = AppiumBy.xpath("//android.widget.EditText[@text=\"Category Name\"]");
+    private final By categorySaveBtn = AppiumBy.xpath("//android.widget.Button[@text=\"Save\"]");
+    private final By editCategoryIcon = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF304\"])[1]");
+    private final By deleteCategoryIcon = AppiumBy.xpath("(//android.widget.TextView[@text=\"\uF014\"])[1]");
+    private final By categoryUpdateBtn = AppiumBy.xpath("//android.widget.Button[@text=\"Update\"]");
+
+    // Twitter ImageView
+    private final By twitterImageView = AppiumBy.xpath("//androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[1]/android.view.ViewGroup/android.widget.ImageView");
+    private final By facebookImageView = AppiumBy.xpath("//androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[2]/android.view.ViewGroup/android.widget.ImageView");
+    private final By instagramImageView = AppiumBy.xpath("//androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[3]/android.view.ViewGroup");
+    private final By youtubeImageView = AppiumBy.xpath("//androidx.recyclerview.widget.RecyclerView/android.view.ViewGroup[4]/android.view.ViewGroup/android.widget.ImageView");
+    private final By googleChromeText = AppiumBy.xpath("//android.widget.TextView[@resource-id=\"com.android.chrome:id/title\"]");
 
 
     public SettingsPage(AndroidDriver driver) {
@@ -241,6 +255,49 @@ public class SettingsPage extends BasePage {
         click(confirmYesButton);
     }
 
+    public void addCategory(String categoryName) {
+        click(settingsMenuItem);
+        click(categoriesText);
+        click(addCategoryIcon);
+        type(categoryNameInputField, categoryName);
+        click(categorySaveBtn);
+    }
+
+    public void editCategory(String categoryName) {
+        click(settingsMenuItem);
+        click(categoriesText);
+        click(editCategoryIcon);
+        click(categoryUpdateBtn);
+    }
+
+    public void deleteCategory(String categoryName) {
+        click(settingsMenuItem);
+        click(categoriesText);
+        click(deleteCategoryIcon);
+        click(confirmYesButton);
+    }
+
+    public void openTwitterApp() {
+        click(settingsMenuItem);
+        click(twitterImageView);
+    }
+
+    public void openFacebookApp() {
+        click(settingsMenuItem);
+        click(facebookImageView);
+    }
+
+    public void openInstagramApp() {
+        click(settingsMenuItem);
+        click(instagramImageView);
+    }
+
+    public void openYoutubeApp() {
+        click(settingsMenuItem);
+        click(youtubeImageView);
+    }
+
+
     public boolean isToastDisplayed(String expectedMessage) {
         try {
             WebElement toastMessageEle =
@@ -255,6 +312,26 @@ public class SettingsPage extends BasePage {
         try {
             WebElement toastMessageEle =
                     driver.findElement(By.xpath("//android.widget.TextView[@text=\"Sample Terms and Conditions Template\"]"));
+            return toastMessageEle.getText().equals(expectedMessage);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isGoogleTextDisplayed(String expectedMessage) {
+        try {
+            WebElement toastMessageEle =
+                    driver.findElement(By.xpath("//android.widget.TextView[@resource-id=\"com.android.chrome:id/title\"]"));
+            return toastMessageEle.getText().equals(expectedMessage);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isYoutubeTextDisplayed(String expectedMessage) {
+        try {
+            WebElement toastMessageEle =
+                    driver.findElement(By.xpath("//android.widget.TextView[@resource-id=\"com.android.permissioncontroller:id/permission_message\"]"));
             return toastMessageEle.getText().equals(expectedMessage);
         } catch (Exception e) {
             return false;

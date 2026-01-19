@@ -18,6 +18,7 @@ public class SettingsDataProvider {
     public static String updateEventScheduleTitle;
     public static String addVirtualVolunteeringTitle;
     public static String addVirtualVolunteeringDescription;
+    public static String addCategoryName;
 
 
     // --------------------------
@@ -174,6 +175,33 @@ public class SettingsDataProvider {
         };
     }
 
+    @DataProvider(name = "addCategory")
+    public Object[][] getAddCategoryData() {
+        addCategoryName = generateRandomCategoryName();
+
+        return new Object[][]{
+                {addCategoryName}
+        };
+    }
+
+    @DataProvider(name = "editCategory")
+    public Object[][] getEditCategoryData() {
+        addCategoryName = generateRandomCategoryName();
+
+        return new Object[][]{
+                {addCategoryName}
+        };
+    }
+
+    @DataProvider(name = "deleteCategory")
+    public Object[][] getDeleteCategoryData() {
+        addCategoryName = generateRandomCategoryName();
+
+        return new Object[][]{
+                {addCategoryName}
+        };
+    }
+
     public static String generateRandomQuestion() {
         return getRandomString() + " Faq Question";
     }
@@ -204,6 +232,10 @@ public class SettingsDataProvider {
 
     public static String generateRandomEventDescription() {
         return getRandomString() + " event Description";
+    }
+
+    public static String generateRandomCategoryName() {
+        return getRandomString() + " Category Name";
     }
 
 }

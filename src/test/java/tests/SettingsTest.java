@@ -22,7 +22,7 @@ public class SettingsTest extends BaseTest {
     }
 
 
-    @Test(dataProvider = "addFullName", dataProviderClass = SettingsDataProvider.class, priority = 1, enabled = false)
+    @Test(dataProvider = "addFullName", dataProviderClass = SettingsDataProvider.class, priority = 1)
     public void testEditProfile(String fullName) throws InterruptedException {
         settingsPage.editProfile(fullName);
         Assert.assertTrue(
@@ -32,7 +32,7 @@ public class SettingsTest extends BaseTest {
 
     }
 
-    @Test(dataProvider = "changePassword", dataProviderClass = SettingsDataProvider.class, priority = 2, enabled = false)
+    @Test(dataProvider = "changePassword", dataProviderClass = SettingsDataProvider.class, priority = 2)
     public void testChangePassword(String oldPassword, String newPassword, String confirmNewPassword) {
         settingsPage.changePassword(oldPassword, newPassword, confirmNewPassword);
         Assert.assertTrue(
@@ -42,7 +42,7 @@ public class SettingsTest extends BaseTest {
 
     }
 
-    @Test(dataProvider = "saveFaq", dataProviderClass = SettingsDataProvider.class, priority = 3, enabled = false)
+    @Test(dataProvider = "saveFaq", dataProviderClass = SettingsDataProvider.class, priority = 3)
     public void testSaveFaq(String question, String answer) {
         settingsPage.saveFaq(question, answer);
         Assert.assertTrue(
@@ -52,7 +52,7 @@ public class SettingsTest extends BaseTest {
 
     }
 
-    @Test(dataProvider = "updateFaq", dataProviderClass = SettingsDataProvider.class, priority = 4, enabled = false)
+    @Test(dataProvider = "updateFaq", dataProviderClass = SettingsDataProvider.class, priority = 4)
     public void testUpdateFaq(String answer) {
         settingsPage.updateFaq(answer);
         Assert.assertTrue(
@@ -61,7 +61,7 @@ public class SettingsTest extends BaseTest {
         );
     }
 
-    @Test(dataProvider = "deleteFaq", dataProviderClass = SettingsDataProvider.class, priority = 5, enabled = false)
+    @Test(dataProvider = "deleteFaq", dataProviderClass = SettingsDataProvider.class, priority = 5)
     public void testDeleteFaq(String answer) {
         settingsPage.deleteFaq(answer);
         Assert.assertTrue(
@@ -70,7 +70,7 @@ public class SettingsTest extends BaseTest {
         );
     }
 
-    @Test(dataProvider = "addSuccessStory", dataProviderClass = SettingsDataProvider.class, priority = 6, enabled = false)
+    @Test(dataProvider = "addSuccessStory", dataProviderClass = SettingsDataProvider.class, priority = 6)
     public void testAddSuccessStory(String categoryTitle, String categoryDescription) {
         settingsPage.addSuccessStory(categoryTitle, categoryDescription);
         Assert.assertTrue(
@@ -79,7 +79,7 @@ public class SettingsTest extends BaseTest {
         );
     }
 
-    @Test(dataProvider = "updateSuccessStory", dataProviderClass = SettingsDataProvider.class, priority = 7, enabled = false)
+    @Test(dataProvider = "updateSuccessStory", dataProviderClass = SettingsDataProvider.class, priority = 7)
     public void testUpdateSuccessStory(String categoryTitle) {
         settingsPage.updateSuccessStory(categoryTitle);
         Assert.assertTrue(
@@ -88,7 +88,7 @@ public class SettingsTest extends BaseTest {
         );
     }
 
-    @Test(dataProvider = "deleteSuccessStory", dataProviderClass = SettingsDataProvider.class, priority = 8, enabled = false)
+    @Test(dataProvider = "deleteSuccessStory", dataProviderClass = SettingsDataProvider.class, priority = 8)
     public void testDeleteSuccessStory(String categoryTitle) {
         settingsPage.deleteSuccessStory(categoryTitle);
         Assert.assertTrue(
@@ -157,6 +157,69 @@ public class SettingsTest extends BaseTest {
         Assert.assertTrue(
                 settingsPage.isToastDisplayed("Virtual volunteering deleted successfully."),
                 "❌ Virtual volunteering deleted Message not found or incorrect!"
+        );
+    }
+
+    @Test(dataProvider = "addCategory", dataProviderClass = SettingsDataProvider.class, priority = 16)
+    public void testAddCategory(String categoryName) {
+        settingsPage.addCategory(categoryName);
+        Assert.assertTrue(
+                settingsPage.isToastDisplayed("Category added successfully."),
+                "❌ Category added Message not found or incorrect!"
+        );
+    }
+
+    @Test(dataProvider = "editCategory", dataProviderClass = SettingsDataProvider.class, priority = 17)
+    public void testEditCategory(String categoryName) {
+        settingsPage.editCategory(categoryName);
+        Assert.assertTrue(
+                settingsPage.isToastDisplayed("Category updated successfully."),
+                "❌ Category updated Message not found or incorrect!"
+        );
+    }
+
+    @Test(dataProvider = "deleteCategory", dataProviderClass = SettingsDataProvider.class, priority = 18)
+    public void testDeleteCategory(String categoryName) {
+        settingsPage.deleteCategory(categoryName);
+        Assert.assertTrue(
+                settingsPage.isToastDisplayed("Category deleted successfully."),
+                "❌ Category deleted Message not found or incorrect!"
+        );
+    }
+
+    @Test(priority = 19)
+    public void testOpenTwitterApp() {
+        settingsPage.openTwitterApp();
+        Assert.assertTrue(
+                settingsPage.isGoogleTextDisplayed("Make Chrome your own"),
+                "❌ Make Chrome your own Message not found or incorrect!"
+        );
+    }
+
+    @Test(priority = 20)
+    public void testOpenFacebookApp() {
+        settingsPage.openFacebookApp();
+        Assert.assertTrue(
+                settingsPage.isGoogleTextDisplayed("Make Chrome your own"),
+                "❌ Make Chrome your own Message not found or incorrect!"
+        );
+    }
+
+    @Test(priority = 21)
+    public void testOpenInstagramApp() {
+        settingsPage.openInstagramApp();
+        Assert.assertTrue(
+                settingsPage.isGoogleTextDisplayed("Make Chrome your own"),
+                "❌ Make Chrome your own Message not found or incorrect!"
+        );
+    }
+
+    @Test(priority = 22)
+    public void testOpenYoutubeApp() {
+        settingsPage.openYoutubeApp();
+        Assert.assertTrue(
+                settingsPage.isYoutubeTextDisplayed("Allow YouTube to send you notifications?"),
+                "❌ Allow YouTube to send you notifications? Message not found or incorrect!"
         );
     }
 }
